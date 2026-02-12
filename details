@@ -1,0 +1,210 @@
+Pyton , OpenAI,LangChain , Gradio
+
+semantic similiary
+vector search
+zero sort classification
+large language models
+python
+
+01.clean and prepare text data
+02.vector search  - similiar book
+03. text classification  -- find topic
+04.sentiment analysis   - emotional tone
+05.Gradio Dashboard  -
+
+
+Requirements -
+python
+Machine Learning
+-------------------------------------
+Book Recommender
+
+1.Pure Python - new project
+2.dependancies - KaggleHub  - to work with the datasets
+3              - pandas - to work with tabular data
+4.             - matplotlib -which is a dependancy for seaborn visualization
+5.             - seaborn
+
+To work with models from openapi - credentials - api key
+6 . python-dotenv
+
+for LLM
+7.langchain
+  -- LangChain Community
+  -- langchain-openai
+  -- langchain-chroma
+     -- for this have to install microsoft c++ tool - https://visualstudio.microsoft.com/visual-cpp-build-tools/
+     -- installing this via ubuntu
+     -- sudo apt install python3-pip
+     -- pip install langchain-chroma
+  -- transformers -- to work with multiple large language models
+  -- gradio - provides dashboard
+  -- notebook
+  -- ipywidgets
+
+
+---------------Started project--------------
+1. heatmap - to represent the values in easily understandable maps to find patterns
+2. axes - canvas where we draw
+3.isna  - identifies the nan or none values
+4.Correlation -  is a statistical measure that tells us how two variables move together.
+
+
+---- Vector Search ----
+Vector - to identify words as numbers in dimensions
+LLM
+word embeddings
+dimensions
+word embeddings models - word2vec -skipgram architecture
+  -- giving a word numeric representation like vector
+  best --  embedding for best - from the below three samples it will choose "the " , "things"
+           3 samples
+           the best things you can buy
+           ryan tells us the best things
+           the best halloween
+Context
+neural network
+transformer model
+  -- Cutting Edge Models - Chatgpt, Claude, Gemini , ministral 7b , falcon
+positional Vector  - where the position of the words goes in sentence
+NLP - Natural Language Processing
+self attention vector mechnism -
+  -- Ex :
+    he checked hi bank account
+    1) creates a transformer vector value
+    2) provides the poitional vector
+    3) then provides the self attention vector value
+    4) based on the values , checked , account
+    the mechanicm finds, the words "bank" is related to accounting
+    5) this mechnism finds the words context strongly,
+    this happens multiple times , and the avergae will be taken
+   6)the model does normalization which makes it easier to work with attention vectors
+
+Encoder Block - Process of gnerating self attention vectors and normalizing them
+Normalization - making things rescale , it makes the ai to learn easier
+Transformer model - needs Encoder, Decoder
+   -- encode will have studeied only the english
+   -- decoder have studeied german
+   -- so for the "I have visited italy" from encoder
+   --  decoder will generate closest matching sentence in german
+   -- so the transformers model grown so much
+   -- which are now called as "LLM"
+
+Encoder  Model - hugging face NLP Course , Lysandre
+Decoder Model
+Large Language Model
+
+pre trained models- Hugging Face
+proprietary Models - GPT-4o
+
+
+Encoder models - to understand the meaning of full sequences ,
+    how al the words in a sentences relate to one another ,
+    they have trained the model to force them to find them
+roBERTa -  find the masked word in a sentence
+[CLS] , [SEP] -
+
+Document Embedding - pass a model a documnet and extract the internal model representation of that sequence
+
+the vector are stored in vertor database with some id
+
+Vector databases - has inbuilt vector indexing
+Vector Indexing  -  weaviate company
+Linear Search
+Vector Grouping
+
+
+----Lang Chain ----
+ -- using for vector search
+ -- rag pipelines
+ -- chatbots
+ -- Agents
+
+
+
+03: Text Classification :
+
+Zero Shot Text Classification  -   bart large mnli from facebook
+
+-- check hugging face zero sgot classification
+
+-- Transformers modal
+-- sentimental analysis
+-- Hugging face's NLP Course
+
+
+
+--if we have gpu - nvidia cuda , apple - mps , windows - cpu
+
+--mac finished classifications in 45 sec
+-- windows finished in 12 mins
+
+
+-- at the end of the sessions -- found similiar books
+                              -- Classification of the books
+
+
+
+-------Sentiment Analysis --------------
+-- emotional tone of books
+-- once we extract this data ,
+    we can use this data to allow our recommender to filter the books based on the user's input
+--
+
+-- classifing text into seven discrete emotion categories
+-- anger , fear , disgust , joy , sad , surprise , neutral
+-- we use llm to find the dominant emotions used in this book
+-- if the model's original dataset and if its trained on that has emotional tone
+
+------- Fine-Tuning - for emotional classifications (bert model)
+    --squence of layer
+    -- word embedding layers
+    -- encoder layers
+    -- final layer - masked word prediction task , - which is that model's initial training
+
+    -- with fine tuning - we will remove the last layer and
+    -- replace it with our emotion prediction layer
+    -- here , small labeled dataset , contains text and associated emotions ,and
+    -- then we can train our own model to find based on the above
+
+--its hard to train the fine -tuning , so take a course on HF - course
+-------  j-hartmann/emotion-english-distilroberta-base -----------
+
+-- for the emotion claasification - mps took - 9000
+ -- cpu took -
+
+
+
+--- Gradio  -----
+    -- components of our book recommender
+    -- Vector Data base
+        --Name :  Chroma
+            -- allows us to find similiar books to the query
+    -- Text Classification
+        Name : Zero shot classification
+            -- Sort into fiction or non fiction
+    -- Emotional Classfications -  based on description
+        -- Name : Fine - Tuning
+            -- Users can search based on emotional category
+
+--python professionals - jetbrains
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
